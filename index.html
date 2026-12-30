@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <!-- ============================================================
   MallGuard — Tenant Safety & Standards Inspection System
+  Version 21 (v21) — โลโก้ใหม่: กันสาดหน้าร้าน + โล่ + เครื่องหมายถูก (หน้าก่อนเข้าระบบ หัวแอป ไอคอนแท็บ ไอคอนหน้าจอโฮม)
+     ใช้ Code_v20.gs เดิม ไม่ต้อง Deploy ใหม่
+  ---------------------------------------------------------------
   Version 20 (v20) — ตรวจทาน Edge Cases + Error Handling รอบ 2 (คู่กับ Code_v20.gs / backend v11)
   ---------------------------------------------------------------
   1. [ร้ายแรง] เกรด/คำตอบที่ว่างหรือผิดรูปแบบในชีต เดิมแสดงเป็น "ผ่านมาตรฐาน" -> คำนวณกลับจากคำตอบ หรือแสดง "ข้อมูลไม่ครบ"
@@ -437,11 +440,20 @@ body::before{
 
 /* เครื่องหมายโล่ประจำระบบบนหัวแอป — ชุดสีเดียวกับหน้า Splash และไอคอน PWA */
 .app-logo-mark{
-  width:36px; height:36px; border-radius:12px; display:flex; align-items:center; justify-content:center;
-  background-image:linear-gradient(140deg,#FFE08A 0%,#FFC93C 32%,#F79424 66%,#FF6B2C 100%);
-  box-shadow:0 5px 14px -4px rgba(255,167,45,.85), inset 0 1px 4px rgba(255,255,255,.55);
+  width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  background-image:radial-gradient(120% 90% at 50% 0%,#4A3210 0%,#1E160C 48%,#0B0A0C 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,205,90,.5), 0 6px 16px -6px rgba(0,0,0,.7);
 }
-.app-logo-mark svg{ filter:drop-shadow(0 1px 2px rgba(120,55,0,.42)); }
+.app-logo-mark svg{ width:94%; height:94%; display:block; }
+.wm-g{ color:#FFD25E; }
+/* มือถือ: ย่อโลโก้องค์กรกับระยะห่างลงเล็กน้อย ให้ชื่อ MallGuard แสดงเต็มไม่ถูกตัด */
+@media (max-width:639px){
+  .app-header .hd-org{ height:42px !important; padding:6px 8px !important; border-radius:12px; }
+  .app-header .hd-org ~ *{ margin-left:0; }
+  .app-logo-mark{ width:40px; height:40px; border-radius:11px; }
+  .app-header > div > div{ gap:8px; }
+  .app-header > div{ gap:8px; padding-left:12px; padding-right:12px; }
+}
 
 /* Header ไล่จากดำ -> ทอง -> ส้ม พร้อมเส้นทองคาดใต้แถบ ให้ดูเป็นทางการแบบพรีเมียม */
 .app-header{
@@ -1048,14 +1060,19 @@ html.dark #splashScreen{
           mask:radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); }
 @keyframes ringSpin{ to{ transform:rotate(360deg); } }
 .splash-logo{ position:relative; overflow:hidden; width:64%; aspect-ratio:1; border-radius:27%;
-  background-image:linear-gradient(140deg,#FFE08A 0%,#FFC93C 30%,#F79424 62%,#FF6B2C 100%);
+  background-image:radial-gradient(120% 90% at 50% 0%,#4A3210 0%,#1E160C 48%,#0B0A0C 100%);
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 22px 46px -16px rgba(190,95,10,.75); animation:splashPop .6s cubic-bezier(.2,1.3,.4,1) both; }
-.splash-logo svg{ width:88%; height:88%; }
-.splash-logo .d-shield{ stroke-dasharray:340; animation:drawLine 1s ease .25s both; --len:340; }
-.splash-logo .d-check{ stroke-dasharray:64; animation:drawLine .45s ease 1.05s both; --len:64; }
+  box-shadow:inset 0 0 0 1.5px rgba(255,205,90,.5), 0 22px 46px -16px rgba(150,80,0,.7); animation:splashPop .6s cubic-bezier(.2,1.3,.4,1) both; }
+.splash-logo svg{ width:88%; height:88%; overflow:visible; }
+.splash-logo{ width:72%; }
+/* ลำดับ: โล่ขึ้น -> กันสาดกางลงมา -> ขีดเครื่องหมายถูก */
+.splash-logo .d-body{ animation:lgBody .55s cubic-bezier(.2,.9,.3,1) .15s both; }
+.splash-logo .d-awning{ transform-origin:96px 30px; animation:lgAwning .6s cubic-bezier(.25,1.45,.45,1) .55s both; }
+.splash-logo .d-check{ stroke-dasharray:70; animation:drawLine .4s ease 1.05s both; --len:70; }
+@keyframes lgBody{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+@keyframes lgAwning{ from{ opacity:0; transform:scaleY(.05); } 30%{ opacity:1; } to{ opacity:1; transform:none; } }
 .splash-logo::after{ content:''; position:absolute; top:-20%; bottom:-20%; width:34%; left:-60%; transform:rotate(18deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent); animation:glint 4.2s ease 1.4s infinite; }
+  background:linear-gradient(90deg,transparent,rgba(255,236,190,.32),transparent); animation:glint 4.2s ease 1.4s infinite; }
 @keyframes drawLine{ from{ stroke-dashoffset:var(--len); } to{ stroke-dashoffset:0; } }
 @keyframes glint{ 0%{left:-60%;} 28%,100%{left:130%;} }
 @keyframes splashPop{ from{ transform:scale(.7); opacity:0; } to{ transform:scale(1); opacity:1; } }
@@ -1534,11 +1551,18 @@ body > div > img{ display:inline !important; }
       <svg class="splash-dial" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" stroke-width="4" stroke-dasharray="1.2 8.95" opacity=".75"/><circle cx="100" cy="100" r="80" stroke-width="1" opacity=".35"/></svg>
       <div class="splash-sweep"></div>
       <div class="splash-logo">
-        <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
-          <path d="M96 30 L150 52 V96 C150 130 128 154 96 166 C64 154 42 130 42 96 V52 Z" fill="rgba(255,255,255,.3)"/>
-          <path class="d-shield" d="M96 46 L136 62 V96 C136 122 118 140 96 150 C74 140 56 122 56 96 V62 Z" fill="rgba(94,42,0,.14)" stroke="#fff" stroke-width="7"/>
-          <path class="d-check" d="M78 98 L91 111 L118 82" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <svg viewBox="12 12 168 168" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spb" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE48F"/><stop offset=".45" stop-color="#FBBF3B"/><stop offset="1" stop-color="#F2841C"/></linearGradient>
+    <linearGradient id="spo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#E4550F"/></linearGradient>
+    <linearGradient id="spw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#FBE9BF"/></linearGradient>
+    <clipPath id="spc"><path d="M45 72H147V103C147 134 125 153 96 165C67 153 45 134 45 103Z"/></clipPath>
+  </defs>
+  <g class="d-body"><path d="M45 72H147V103C147 134 125 153 96 165C67 153 45 134 45 103Z" fill="url(#spb)"/><path d="M96 72H147V103C147 134 125 153 96 165Z" fill="#B4500A" opacity=".16"/>
+    <g clip-path="url(#spc)" transform="translate(0 7)" opacity=".34" fill="#5A2600"><path d="M52 36H69.6L60 70a12 12 0 0 1 -24 0Z"/><path d="M69.6 36H87.2L84 70a12 12 0 0 1 -24 0Z"/><path d="M87.2 36H104.8L108 70a12 12 0 0 1 -24 0Z"/><path d="M104.8 36H122.4L132 70a12 12 0 0 1 -24 0Z"/><path d="M122.4 36H140L156 70a12 12 0 0 1 -24 0Z"/></g></g>
+  <g class="d-awning"><path d="M52 36H69.6L60 70a12 12 0 0 1 -24 0Z" fill="url(#spo)"/><path d="M69.6 36H87.2L84 70a12 12 0 0 1 -24 0Z" fill="url(#spw)"/><path d="M87.2 36H104.8L108 70a12 12 0 0 1 -24 0Z" fill="url(#spo)"/><path d="M104.8 36H122.4L132 70a12 12 0 0 1 -24 0Z" fill="url(#spw)"/><path d="M122.4 36H140L156 70a12 12 0 0 1 -24 0Z" fill="url(#spo)"/><path d="M56 27H136a5.5 5.5 0 0 1 0 11H56a5.5 5.5 0 0 1 0 -11Z" fill="#FFF3CF"/></g>
+  <path class="d-check" d="M73 113L89 129L119 98" fill="none" stroke="#1B1206" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
       </div>
     </div>
     <div class="splash-title">MallGuard</div>
@@ -1563,28 +1587,35 @@ body > div > img{ display:inline !important; }
   <div class="max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between gap-4">
     <div class="flex items-center gap-3 sm:gap-4 min-w-0">
       <!-- โลโก้องค์กร (Seacon Bangkae) — วางเป็นแบรนด์หลักด้านซ้ายสุดตามมาตรฐานการจัดวางเอกลักษณ์องค์กร -->
-      <div class="bg-white rounded-2xl shrink-0 flex items-center justify-center shadow-lg"
+      <div class="bg-white rounded-2xl shrink-0 flex items-center justify-center shadow-lg hd-org"
            style="height:52px; padding:8px 14px;">
         <img id="seaconLogoHeader" alt="Seacon Bangkae" style="height:100%; width:auto; object-fit:contain; display:block;">
       </div>
       <!-- เส้นคั่นบางๆ แยกโลโก้องค์กรออกจากชื่อระบบ ให้ลำดับสายตาชัดเจน -->
       <div class="w-px shrink-0 hidden sm:block" style="height:38px; background:rgba(255,210,74,.55);"></div>
-      <!-- เครื่องหมายประจำระบบ MallGuard — โล่ทองสด ใช้ชุดสีเดียวกับหน้า Splash และไอคอนบนหน้าจอโฮม
+      <!-- เครื่องหมายประจำระบบ MallGuard — กันสาดหน้าร้าน + โล่ + เครื่องหมายถูก แบบเดียวกับหน้า Splash และไอคอนหน้าจอโฮม
            เพื่อให้จำแบรนด์ได้ทันทีไม่ว่าจะเห็นจากจุดไหนของระบบ -->
       <div class="app-logo-mark shrink-0" aria-hidden="true">
-        <svg viewBox="0 0 192 192" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M96 30 L150 52 V96 C150 130 128 154 96 166 C64 154 42 130 42 96 V52 Z" fill="rgba(255,255,255,.3)"/>
-          <path d="M96 46 L136 62 V96 C136 122 118 140 96 150 C74 140 56 122 56 96 V62 Z" fill="none" stroke="#fff" stroke-width="8"/>
-          <path d="M78 98 L91 111 L118 82" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <svg viewBox="20 20 152 152" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hdb" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE48F"/><stop offset=".45" stop-color="#FBBF3B"/><stop offset="1" stop-color="#F2841C"/></linearGradient>
+    <linearGradient id="hdo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#E4550F"/></linearGradient>
+    <linearGradient id="hdw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#FBE9BF"/></linearGradient>
+    <clipPath id="hdc"><path d="M45 72H147V103C147 134 125 153 96 165C67 153 45 134 45 103Z"/></clipPath>
+  </defs>
+  <g><path d="M45 72H147V103C147 134 125 153 96 165C67 153 45 134 45 103Z" fill="url(#hdb)"/><path d="M96 72H147V103C147 134 125 153 96 165Z" fill="#B4500A" opacity=".16"/>
+    <g clip-path="url(#hdc)" transform="translate(0 7)" opacity=".34" fill="#5A2600"><path d="M52 36H81.33L76 70a20 20 0 0 1 -40 0Z"/><path d="M81.33 36H110.67L116 70a20 20 0 0 1 -40 0Z"/><path d="M110.67 36H140L156 70a20 20 0 0 1 -40 0Z"/></g></g>
+  <g><path d="M52 36H81.33L76 70a20 20 0 0 1 -40 0Z" fill="url(#hdo)"/><path d="M81.33 36H110.67L116 70a20 20 0 0 1 -40 0Z" fill="url(#hdw)"/><path d="M110.67 36H140L156 70a20 20 0 0 1 -40 0Z" fill="url(#hdo)"/><path d="M56 27H136a5.5 5.5 0 0 1 0 11H56a5.5 5.5 0 0 1 0 -11Z" fill="#FFF3CF"/></g>
+  <path d="M72 115L89 131L120 101" fill="none" stroke="#1B1206" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
       </div>
       <div class="min-w-0 hidden sm:block">
-        <div class="font-extrabold text-lg leading-tight text-white truncate">MallGuard</div>
+        <div class="font-extrabold text-lg leading-tight text-white truncate">Mall<span class="wm-g">Guard</span></div>
         <div class="text-xs leading-snug truncate" style="color:rgba(255,255,255,.88);">ระบบตรวจประเมินความปลอดภัยและมาตรฐานร้านค้า</div>
       </div>
       <!-- จอเล็ก: แสดงเฉพาะชื่อระบบสั้นๆ ไม่ให้เบียดโลโก้ -->
       <div class="min-w-0 sm:hidden">
-        <div class="font-extrabold text-base leading-tight text-white truncate">MallGuard</div>
+        <div class="font-extrabold text-base leading-tight text-white truncate">Mall<span class="wm-g">Guard</span></div>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
@@ -3757,10 +3788,11 @@ function setupHeaderLogo(){
 }
 
 function setupPWAAssets(){
-  const icon152 = generateAppIconDataURL(152); // iPad (รุ่นเก่า)
-  const icon167 = generateAppIconDataURL(167); // iPad Pro
-  const icon180 = generateAppIconDataURL(180); // iPhone — ขนาดมาตรฐานของ apple-touch-icon
+  const icon152 = generateAppIconDataURL(152, 'full'); // iPad (รุ่นเก่า)
+  const icon167 = generateAppIconDataURL(167, 'full'); // iPad Pro
+  const icon180 = generateAppIconDataURL(180, 'full'); // iPhone — ขนาดมาตรฐานของ apple-touch-icon
   const icon192 = generateAppIconDataURL(192); // Android/Chrome + favicon แท็บเบราว์เซอร์
+  const mask192 = generateAppIconDataURL(192, 'full'), mask512 = generateAppIconDataURL(512, 'full');
   const icon512 = generateAppIconDataURL(512); // ไอคอนความละเอียดสูง/หน้าจอ Splash ของ Android
 
   // apple-touch-icon หลายขนาด ให้ iOS เลือกไฟล์ที่ตรงกับอุปกรณ์ที่สุดเอง
@@ -3768,7 +3800,7 @@ function setupPWAAssets(){
   document.getElementById('appleTouchIcon152').href = icon152;
   document.getElementById('appleTouchIcon167').href = icon167;
   document.getElementById('appleTouchIcon180').href = icon180;
-  document.getElementById('faviconLink').href = icon192;
+  document.getElementById('faviconLink').href = generateAppIconDataURL(64);
 
   // Web App Manifest (Blob URL) — ใช้ตอนกด "ติดตั้งแอป/ปักหมุด" บน Android และ Chrome/Edge บนคอมพิวเตอร์
   // ใส่ทั้งไอคอนแบบ "any" (แสดงเต็มรูปตามที่วาด) และ "maskable" (ให้ระบบ Android ตัดขอบเป็นวงกลม/สี่เหลี่ยมมนได้เอง)
@@ -3782,54 +3814,49 @@ function setupPWAAssets(){
     icons: [
       { src: icon192, sizes:'192x192', type:'image/png', purpose:'any' },
       { src: icon512, sizes:'512x512', type:'image/png', purpose:'any' },
-      { src: icon192, sizes:'192x192', type:'image/png', purpose:'maskable' },
-      { src: icon512, sizes:'512x512', type:'image/png', purpose:'maskable' },
+      { src: mask192, sizes:'192x192', type:'image/png', purpose:'maskable' },
+      { src: mask512, sizes:'512x512', type:'image/png', purpose:'maskable' },
     ],
   };
   const manifestBlob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
   document.getElementById('manifestLink').href = URL.createObjectURL(manifestBlob);
 }
 
-// วาดโลโก้แอป (โล่ + เครื่องหมายถูก บนพื้นไล่สีฟ้า-ชมพู) ด้วย Canvas ล้วนๆ แล้วคืนค่าเป็น PNG data URI
-// วาดจากพิกัดสัดส่วนเดียวกันทุกขนาด จึงคมชัดในทุกความละเอียด ไม่ใช่การย่อภาพเล็กมาขยาย
-// ตัดคำว่า "MallGuard" ออกจากตัวไอคอนโดยตั้งใจ เพราะไอคอนหน้าจอโฮมจริงจะเล็กมาก (~40-60px)
-// ตัวหนังสือขนาดนั้นจะอ่านไม่ออก จึงเหลือแค่สัญลักษณ์โล่ให้จำง่ายและคมชัดกว่า
-function generateAppIconDataURL(size){
+/* v21: โลโก้ "กันสาดหน้าร้าน + โล่ + เครื่องหมายถูก" — พิกัดชุดเดียวกับ SVG บนหน้าก่อนเข้าระบบและหัวแอป (กรอบ 192x192)
+   วาดจากเส้นเวกเตอร์ทุกขนาดจึงคม และไม่ใส่ชื่อแอปเพราะบนหน้าจอโฮมตัวหนังสือเล็กจนอ่านไม่ออก */
+const LOGO_PATHS = {
+  body:"M45 72H147V103C147 134 125 153 96 165C67 153 45 134 45 103Z", facet:"M96 72H147V103C147 134 125 153 96 165Z", rail:"M56 27H136a5.5 5.5 0 0 1 0 11H56a5.5 5.5 0 0 1 0 -11Z",
+  check:"M73 113L89 129L119 98", stripes:["M52 36H69.6L60 70a12 12 0 0 1 -24 0Z", "M69.6 36H87.2L84 70a12 12 0 0 1 -24 0Z", "M87.2 36H104.8L108 70a12 12 0 0 1 -24 0Z", "M104.8 36H122.4L132 70a12 12 0 0 1 -24 0Z", "M122.4 36H140L156 70a12 12 0 0 1 -24 0Z"],
+  smallCheck:"M72 115L89 131L120 101", smallStripes:["M52 36H81.33L76 70a20 20 0 0 1 -40 0Z", "M81.33 36H110.67L116 70a20 20 0 0 1 -40 0Z", "M110.67 36H140L156 70a20 20 0 0 1 -40 0Z"]
+};
+/* shape: 'round' = มุมมนพื้นหลังโปร่ง (favicon/ไอคอนปกติ) · 'full' = เต็มสี่เหลี่ยม ให้ iOS/Android ตัดมุมเอง
+   (เดิมส่งแบบมุมมนให้ iOS ซึ่งเติมสีดำที่มุมโปร่งใส) */
+function generateAppIconDataURL(size, shape){
   const canvas = document.createElement('canvas');
   canvas.width = size; canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const k = size / 192; // อัตราส่วนย่อ/ขยายจากพิกัดต้นแบบ 192x192
-  ctx.save();
-  ctx.scale(k, k);
+  const ctx = canvas.getContext('2d'), small = size <= 64;
+  ctx.scale(size / 192, size / 192);
+  const lin = (x0, y0, x1, y1, stops)=>{ const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(s=> g.addColorStop(s[0], s[1])); return g; };
+  const fill = (d, style, alpha)=>{ ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = style; ctx.fill(new Path2D(d)); ctx.globalAlpha = 1; };
+  const tile = (i, r)=>{ ctx.beginPath(); ctx.moveTo(i + r, i); ctx.arcTo(192-i, i, 192-i, 192-i, r); ctx.arcTo(192-i, 192-i, i, 192-i, r); ctx.arcTo(i, 192-i, i, i, r); ctx.arcTo(i, i, 192-i, i, r); ctx.closePath(); };
 
-  // พื้นหลังไล่สี ดำ -> ทอง -> ส้ม มุมโค้งแบบ squircle ให้ตรงกับธีมของแอป
-  const grad = ctx.createLinearGradient(0, 0, 192, 192);
-  grad.addColorStop(0,   '#FFE08A');
-  grad.addColorStop(.32, '#FFC93C');
-  grad.addColorStop(.66, '#F79424');
-  grad.addColorStop(1,   '#FF6B2C');
-  ctx.fillStyle = grad;
-  roundRectPath(ctx, 0, 0, 192, 192, 42);
-  ctx.fill();
+  const bg = ctx.createRadialGradient(96, 0, 0, 96, 0, 200);
+  bg.addColorStop(0, '#4A3210'); bg.addColorStop(.48, '#1E160C'); bg.addColorStop(1, '#0B0A0C');
+  if (shape === 'full'){ ctx.beginPath(); ctx.rect(0, 0, 192, 192); } else tile(0, 48);
+  ctx.fillStyle = bg; ctx.fill();
+  if (shape !== 'full' && !small){ tile(1.5, 46.5); ctx.strokeStyle = 'rgba(255,205,90,.45)'; ctx.lineWidth = 2; ctx.stroke(); }
 
-  // โล่โปร่งแสงเป็นพื้นหลังของสัญลักษณ์ (ให้ความลึก)
-  ctx.fillStyle = 'rgba(255,255,255,.3)';
-  ctx.fill(new Path2D('M96 26 L152 50 V96 C152 132 129 157 96 170 C63 157 40 132 40 96 V50 Z'));
-
-  // เส้นขอบโล่สีขาว ตัดกับพื้นทอง-ส้มได้ชัดที่สุดเมื่อย่อเป็นไอคอนเล็กบนหน้าจอโฮม
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 8;
-  ctx.lineJoin = 'round';
-  ctx.stroke(new Path2D('M96 42 L138 60 V96 C138 124 119 143 96 154 C73 143 54 124 54 96 V60 Z'));
-
-  // เครื่องหมายถูกตรงกลาง สื่อถึง "ผ่านการตรวจสอบ/ปลอดภัย"
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 12;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.stroke(new Path2D('M72 98 L88 114 L124 76'));
-
-  ctx.restore();
+  // ไอคอนแท็บเล็กมาก: ขยายสัญลักษณ์และใช้กันสาด 3 แถบแทน 5 ให้ยังแยกออก
+  if (small){ ctx.translate(96, 96); ctx.scale(1.22, 1.22); ctx.translate(-96, -96); }
+  const stripes = small ? LOGO_PATHS.smallStripes : LOGO_PATHS.stripes;
+  fill(LOGO_PATHS.body, lin(45, 72, 116, 165, [[0,'#FFE48F'],[.45,'#FBBF3B'],[1,'#F2841C']]));
+  fill(LOGO_PATHS.facet, '#B4500A', .16);
+  ctx.save(); ctx.clip(new Path2D(LOGO_PATHS.body)); ctx.translate(0, 7); stripes.forEach(d=> fill(d, '#5A2600', .34)); ctx.restore();
+  const orange = lin(0, 36, 0, 84, [[0,'#FF8A2B'],[1,'#E4550F']]), cream = lin(0, 36, 0, 84, [[0,'#FFFDF6'],[1,'#FBE9BF']]);
+  stripes.forEach((d, i)=> fill(d, i % 2 ? cream : orange));
+  fill(LOGO_PATHS.rail, '#FFF3CF');
+  ctx.strokeStyle = '#1B1206'; ctx.lineWidth = small ? 17 : 13.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke(new Path2D(small ? LOGO_PATHS.smallCheck : LOGO_PATHS.check));
   return canvas.toDataURL('image/png');
 }
 function roundRectPath(ctx, x, y, w, h, r){
